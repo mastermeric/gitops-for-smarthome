@@ -4,6 +4,11 @@ global:
     allowInsecureImages: true
 
 postgresql:
+  image:
+    registry: docker.io
+    repository: bitnami/postgresql-repmgr
+    tag: 17.2.0-debian-12-r0 # Erişilebilir ve güncel sürüm
+  
   replicaCount: 3
   username: appuser
   password: app123
@@ -11,9 +16,14 @@ postgresql:
   persistence:
     enabled: true
     storageClass: local-path
-    size: 10Gi # Lab ortamı için 100Gi çok olabilir, 10-20Gi idealdir
+    size: 10Gi
 
 pgpool:
+  image:
+    registry: docker.io
+    repository: bitnami/pgpool
+    tag: 4.6.0-debian-12-r0 # Erişilebilir pgpool sürümü
+
   replicaCount: 1
   adminUsername: admin
   adminPassword: admin123
