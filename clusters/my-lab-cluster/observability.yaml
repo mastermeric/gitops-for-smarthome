@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kube-prometheus-stack
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: kube-prometheus-stack
+    repoURL: https://prometheus-community.github.io/helm-charts
+    targetRevision: 69.x.x # En güncel stabil versiyonu seçebilirsin
+    helm:
+      valueFiles:
+        - ../../charts/my-grafana-values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: observability
+---
+# Loki ve Tempo'yu da benzer şekilde buraya Application olarak ekleyebilirsin
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: loki
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://grafana.github.io/helm-charts
+    chart: loki
+    targetRevision: 6.x.x
+    helm:
+      valueFiles:
+        - $values/charts/loki-values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: observability

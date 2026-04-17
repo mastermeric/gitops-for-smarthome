@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: postgres-ha
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: postgresql-ha
+    repoURL: https://charts.bitnami.com/bitnami
+    targetRevision: 17.6.0
+    helm:
+      valueFiles:
+        - ../../charts/postgres-ha-values.yaml # Root App'e göre relative path
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: data
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rabbitmq
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: rabbitmq
+    repoURL: https://charts.bitnami.com/bitnami
+    targetRevision: 4.1.3
+    helm:
+      valueFiles:
+        - ../../charts/rabbitmq-values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: messaging
