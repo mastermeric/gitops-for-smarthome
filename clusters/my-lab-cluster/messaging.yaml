@@ -8,11 +8,11 @@ spec:
   sources:
     - repoURL: https://charts.bitnami.com/bitnami
       chart: rabbitmq
-      targetRevision: 4.1.3
+      targetRevision: 16.1.1 # Güncel ve geçerli sürüm
       helm:
         valueFiles:
           - $values/charts/rabbitmq-values.yaml
-    - repoURL: <SENIN_REPO_URL_BURAYA> # Kendi git repo adresin
+    - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
       targetRevision: HEAD
       ref: values
   destination:

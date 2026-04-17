@@ -6,17 +6,15 @@ metadata:
 spec:
   project: default
   sources:
-    # 1. Kaynak: Bitnami Helm Repo
     - repoURL: https://charts.bitnami.com/bitnami
       chart: postgresql-ha
-      targetRevision: 16.2.1  # Chart versiyonu (App versiyonu değil)
+      targetRevision: 16.2.3  # Güncel ve geçerli sürüm
       helm:
         valueFiles:
-          - $values/charts/postgres-ha-values.yaml # $values aşağıda tanımlanan 'ref' ismidir
-    # 2. Kaynak: Senin Kendi Git Repon
+          - $values/charts/postgres-ha-values.yaml
     - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
       targetRevision: HEAD
-      ref: values # Buradaki isim, yukarıdaki $values değişkenine bağlanır
+      ref: values
   destination:
     server: https://kubernetes.default.svc
     namespace: data
