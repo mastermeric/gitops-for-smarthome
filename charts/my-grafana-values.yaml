@@ -1,0 +1,35 @@
+grafana:
+  adminUser: admin
+  adminPassword: admin123
+  persistence:
+    enabled: true
+    storageClassName: local-path
+    size: 10Gi
+  grafana.ini:
+    smtp:
+      enabled: true
+      host: smtp.gmail.com:587
+      user: instantwebmail@gmail.com
+      from_address: instantwebmail@gmail.com
+
+prometheus:
+  prometheusSpec:
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 20Gi
+
+alertmanager:
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 5Gi

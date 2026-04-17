@@ -1,0 +1,4 @@
+persistence:
+  enabled: true
+  storageClassName: local-path
+  size: 10Gi

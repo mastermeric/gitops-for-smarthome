@@ -1,0 +1,20 @@
+global:
+  security:
+    allowInsecureImages: true
+
+auth:
+  username: appuser
+  password: app123
+  erlangCookie: supersecreterlangcookie
+
+replicaCount: 3
+clustering:
+  enabled: true
+
+persistence:
+  enabled: true
+  storageClass: local-path
+  size: 10Gi
+
+metrics:
+  enabled: true

@@ -1,0 +1,19 @@
+global:
+  storageClass: local-path
+  security:
+    allowInsecureImages: true
+
+postgresql:
+  replicaCount: 3
+  username: appuser
+  password: app123
+  database: appdb
+  persistence:
+    enabled: true
+    storageClass: local-path
+    size: 10Gi # Lab ortamı için 100Gi çok olabilir, 10-20Gi idealdir
+
+pgpool:
+  replicaCount: 1
+  adminUsername: admin
+  adminPassword: admin123
