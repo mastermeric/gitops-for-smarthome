@@ -7,8 +7,8 @@ spec:
   project: default
   source:
     chart: postgresql-ha
-    repoURL: https://charts.bitnami.com/bitnami
-    targetRevision: 17.6.0
+    repoURL: https://charts.bitnami.com/bitnami    
+    targetRevision: 16.2.x # Mevcut en güncel stabil Chart versiyonlarından biri
     helm:
       valueFiles:
         - ../../charts/postgres-ha-values.yaml # Root App'e göre relative path
