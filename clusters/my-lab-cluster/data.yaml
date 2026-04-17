@@ -5,31 +5,24 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  source:
-    chart: postgresql-ha
-    repoURL: https://charts.bitnami.com/bitnami    
-    targetRevision: 16.2.x # Mevcut en güncel stabil Chart versiyonlarından biri
-    helm:
-      valueFiles:
-        - ../../charts/postgres-ha-values.yaml # Root App'e göre relative path
+  sources:
+    # 1. Kaynak: Bitnami Helm Repo
+    - repoURL: https://charts.bitnami.com/bitnami
+      chart: postgresql-ha
+      targetRevision: 16.2.1  # Chart versiyonu (App versiyonu değil)
+      helm:
+        valueFiles:
+          - $values/charts/postgres-ha-values.yaml # $values aşağıda tanımlanan 'ref' ismidir
+    # 2. Kaynak: Senin Kendi Git Repon
+    - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
+      targetRevision: HEAD
+      ref: values # Buradaki isim, yukarıdaki $values değişkenine bağlanır
   destination:
     server: https://kubernetes.default.svc
     namespace: data
----
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: rabbitmq
-  namespace: argocd
-spec:
-  project: default
-  source:
-    chart: rabbitmq
-    repoURL: https://charts.bitnami.com/bitnami
-    targetRevision: 4.1.3
-    helm:
-      valueFiles:
-        - ../../charts/rabbitmq-values.yaml
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: messaging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
