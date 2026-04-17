@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: <SENIN_REPO_URL_BURAYA> # Ör: https://github.com/kullanici/gitops-repo.git
+    repoURL: https://github.com/mastermeric/gitops-for-smarthome.git # Ör: https://github.com/kullanici/gitops-repo.git
     targetRevision: HEAD
     path: clusters/my-lab-cluster
   destination:
