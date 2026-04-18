@@ -4,15 +4,12 @@ global:
     allowInsecureImages: true
 
 postgresql:
-  image:
-    registry: docker.io
-    repository: bitnami/postgresql-repmgr
-    tag: 16.2.3-debian-12-r0
-
   replicaCount: 3
-  username: appuser
-  password: app123
-  database: appdb
+
+  username: postgres
+  password: "postgres123"
+  database: ""
+  postgresPassword: ""
 
   persistence:
     enabled: true
@@ -30,14 +27,10 @@ postgresql:
       memory: 1Gi
 
 pgpool:
-  image:
-    registry: docker.io
-    repository: bitnami/pgpool
-    tag: 4.6.0-debian-12-r0
-
   replicaCount: 1
+
   adminUsername: admin
-  adminPassword: admin123
+  adminPassword: "admin123"
 
   podAntiAffinityPreset: soft
 
