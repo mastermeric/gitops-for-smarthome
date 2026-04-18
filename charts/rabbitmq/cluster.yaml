@@ -1,0 +1,25 @@
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: rabbitmq-ha
+  namespace: messaging
+spec:
+  replicas: 3 # 3 node üzerinde tam HA
+  
+  # Senin 64GB RAM'li sistemin için kaynak limitleri
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "1"
+      memory: "2Gi"
+
+  persistence:
+    storageClassName: local-path
+    storage: 10Gi
+
+  rabbitmq:
+    additionalConfig: |
+      # HA politikasını otomatik uygula
+      vm_memory_high_watermark.relative = 0.4

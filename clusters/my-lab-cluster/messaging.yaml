@@ -5,19 +5,13 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  sources:
-    - repoURL: https://charts.bitnami.com/bitnami
-      chart: rabbitmq
-      targetRevision: 16.1.1 # Güncel ve geçerli sürüm
-      helm:
-        valueFiles:
-          - $values/charts/rabbitmq-values.yaml
-    - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
-      targetRevision: HEAD
-      ref: values
+  source:
+    path: charts/rabbitmq # Artık Bitnami Helm değil, kendi YAML'ımıza bakıyoruz
+    repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
+    targetRevision: HEAD
   destination:
-    server: https://kubernetes.default.svc
     namespace: messaging
+    server: https://kubernetes.default.svc
   syncPolicy:
     automated:
       prune: true
