@@ -1,10 +1,15 @@
 grafana:
   adminUser: admin
   adminPassword: admin123
+
   persistence:
     enabled: true
     storageClassName: local-path
     size: 10Gi
+
+  service:
+    port: 80
+
   ingress:
     enabled: true
     ingressClassName: traefik
@@ -12,12 +17,6 @@ grafana:
       - grafana.local
     path: /
     pathType: Prefix
-  grafana.ini:
-    smtp:
-      enabled: true
-      host: smtp.gmail.com:587
-      user: instantwebmail@gmail.com
-      from_address: instantwebmail@gmail.com
 
 prometheus:
   prometheusSpec:
