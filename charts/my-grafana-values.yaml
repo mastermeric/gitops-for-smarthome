@@ -5,6 +5,13 @@ grafana:
     enabled: true
     storageClassName: local-path
     size: 10Gi
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hosts:
+      - grafana.local
+    path: /
+    pathType: Prefix
   grafana.ini:
     smtp:
       enabled: true
