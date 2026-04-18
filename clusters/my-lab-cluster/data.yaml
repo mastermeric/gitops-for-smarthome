@@ -1,20 +1,35 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: postgres-ha
+  name: cnpg-operator
   namespace: argocd
 spec:
   project: default
-  sources:
-    - repoURL: https://charts.bitnami.com/bitnami
-      chart: postgresql-ha
-      targetRevision: 16.2.3  # Güncel ve geçerli sürüm
-      helm:
-        valueFiles:
-          - $values/charts/postgres-ha-values.yaml
-    - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
-      targetRevision: HEAD
-      ref: values
+  source:
+    repoURL: https://cloudnative-pg.github.io/charts
+    chart: cloudnative-pg
+    targetRevision: 0.23.2
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cnpg-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: postgres-cnpg
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
+    targetRevision: HEAD
+    path: charts/cnpg
   destination:
     server: https://kubernetes.default.svc
     namespace: data
