@@ -1,48 +1,23 @@
-apiVersion: v1
-kind: Secret
-metadata:
-  name: app-user-secret
-  namespace: data
-type: kubernetes.io/basic-auth
-stringData:
-  username: appuser
-  password: app123
----
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: appdb-cluster
+  name: postgres-ha
   namespace: data
 spec:
   instances: 3
-
-  imageName: ghcr.io/cloudnative-pg/postgresql:16
-
+  imageName: ghcr.io/cloudnative-pg/postgresql:16.4
+  
   storage:
     size: 10Gi
-    storageClass: local-path
-
+    storageClass: local-path # K3s için en doğrusu budur
+    
   resources:
     requests:
-      cpu: "250m"
-      memory: "512Mi"
-    limits:
-      cpu: "1000m"
       memory: "1Gi"
-
-  bootstrap:
-    initdb:
-      database: appdb
-      owner: appuser
-      secret:
-        name: app-user-secret
-
+      cpu: "500m"
+    limits:
+      memory: "2Gi"
+      cpu: "1"
+      
   monitoring:
     enablePodMonitor: true
-
-  primaryUpdateStrategy: unsupervised
-
-  affinity:
-    enablePodAntiAffinity: true
-    topologyKey: kubernetes.io/hostname
-    podAntiAffinityType: preferred
