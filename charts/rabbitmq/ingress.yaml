@@ -1,18 +1,18 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: grafana-ingress
-  namespace: observability
+  name: rabbitmq-management-ingress
+  namespace: messaging
 spec:
   ingressClassName: traefik
   rules:
-    - host: grafana.local
+    - host: rabbitmq.local
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: kube-prometheus-stack-grafana
+                name: rabbitmq-ha # cluster.yaml'daki 'name' değeri ile aynı olmalı
                 port:
-                  number: 80
+                  number: 15672 # Management UI portu
