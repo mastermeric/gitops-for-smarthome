@@ -18,3 +18,4 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      - ServerSideApply=true # ArgoCD'ye SSA (Server Side Apply) Öğretelim
