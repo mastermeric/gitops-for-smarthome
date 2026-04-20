@@ -12,7 +12,7 @@ spec:
   
   storage:
     size: 10Gi
-    storageClass: local-path # K3s için en doğrusu budur
+    storageClass: longhorn # K3s için en doğrusu budur
     
   resources:
     requests:
