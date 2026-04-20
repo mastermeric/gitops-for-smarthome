@@ -4,7 +4,7 @@ metadata:
   name: postgres-ha
   namespace: data
 spec:
-  instances: 3
+  instances: 1
   imageName: ghcr.io/cloudnative-pg/postgresql:16.4
   affinity:
     enablePodAntiAffinity: true

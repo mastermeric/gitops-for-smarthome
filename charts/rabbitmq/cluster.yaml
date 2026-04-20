@@ -4,17 +4,17 @@ metadata:
   name: rabbitmq-ha
   namespace: messaging
 spec:
-  affinity:
-      podAntiAffinity:
-        requiredDuringSchedulingIgnoredDuringExecution:
-          - labelSelector:
-              matchExpressions:
-                - key: app.kubernetes.io/name
-                  operator: In
-                  values:
-                    - rabbitmq
-            topologyKey: "kubernetes.io/hostname"
-  replicas: 3 # 3 node üzerinde tam HA
+  # affinity:
+  #     podAntiAffinity:
+  #       requiredDuringSchedulingIgnoredDuringExecution:
+  #         - labelSelector:
+  #             matchExpressions:
+  #               - key: app.kubernetes.io/name
+  #                 operator: In
+  #                 values:
+  #                   - rabbitmq
+  #           topologyKey: "kubernetes.io/hostname"
+  replicas: 2 # 3 node üzerinde tam HA
   
   # Senin 64GB RAM'li sistemin için kaynak limitleri
   resources:
