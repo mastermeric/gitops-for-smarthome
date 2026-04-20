@@ -12,7 +12,7 @@ spec:
                 - key: app.kubernetes.io/name
                   operator: In
                   values:
-                    - rabbitmq
+                    - rabbitmq-ha
             topologyKey: "kubernetes.io/hostname"
   replicas: 3 # 3 node üzerinde tam HA
   
