@@ -7,24 +7,29 @@ spec:
   instances: 3
   imageName: ghcr.io/cloudnative-pg/postgresql:16.4
 
-  #--------  pg_partman  icin   ---------------------
   postgresql:
+    # CNPG'de shared_preload_libraries manuel SET edilmez. 
+    # Bunun yerine ek kütüphaneler bu şekilde parametre olarak verilir.
     parameters:
-      # 1. Kütüphaneyi önceden yükle
-      shared_preload_libraries: "pg_stat_statements,pg_partman_bgw"      
-      # 2. pg_partman background worker ayarları
-      pg_partman_bgw.interval: "3600" 
+      pg_partman_bgw.interval: "3600"
       pg_partman_bgw.role: "postgres"
       pg_partman_bgw.dbname: "smarthome_db"
-    #------------------------------------------------
+      # pg_stat_statements zaten CNPG tarafından default eklenir.
 
+    # pg_partman kütüphanesini k3s/CNPG'nin anlayacağı 
+    # doğru yöntemle (sharedPreloadLibraries listesiyle) ekliyoruz:
+    sharedPreloadLibraries:
+      - pg_stat_statements
+      - pg_partman_bgw
+
+  # Yüksek Erişilebilirlik (HA) için podların farklı node'lara dağılmasını zorunlu kılar
   affinity:
     enablePodAntiAffinity: true
     topologyKey: "kubernetes.io/hostname"
   
   storage:
     size: 10Gi
-    storageClass: longhorn # K3s için en doğrusu budur
+    storageClass: longhorn
     
   resources:
     requests:
