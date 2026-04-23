@@ -19,8 +19,8 @@ spec:
   # EK KÜTÜPHANELERİ BURAYA (spec ALTINA) EKLİYORUZ
   # Not: Eğer bu da "field not declared" derse, operatörün çok eskidir.
   # O durumda bu bloğu tamamen silip sadece partman parametreleriyle devam etmelisin.
-  sharedPreloadLibraries:
-    - pg_partman_bgw
+  # sharedPreloadLibraries:
+  #   - pg_partman_bgw
 
   affinity:
     enablePodAntiAffinity: true
