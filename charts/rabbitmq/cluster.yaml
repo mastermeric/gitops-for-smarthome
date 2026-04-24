@@ -14,7 +14,7 @@ spec:
                   values:
                     - rabbitmq-ha
             topologyKey: "kubernetes.io/hostname"
-  replicas: 3 # 3 node üzerinde tam HA
+  replicas: 2 # 3 node üzerinde tam HA
   
   # Senin 64GB RAM'li sistemin için kaynak limitleri
   resources:
