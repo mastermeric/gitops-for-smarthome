@@ -39,3 +39,37 @@ alertmanager:
           resources:
             requests:
               storage: 5Gi
+
+# Şunları ekle:
+  assertNoLeakedSecrets: false
+  envFromSecret: "grafana-smtp-password"
+  
+  grafana.ini:
+    smtp:
+      enabled: true
+      host: smtp.gmail.com:587
+      user: instantwebmail@gmail.com
+      password: "$__env{password}"
+      from_address: instantwebmail@gmail.com
+      startTLS_policy: MandatoryStartTLS
+
+  alerting:
+    contactpoints.yaml:
+      apiVersion: 1
+      contactPoints:
+        - name: "My Email Alert"
+          receivers:
+            - uid: email-1
+              type: email
+              settings:
+                addresses: "expomer@hotmail.com"
+                singleEmail: true
+    
+    policies.yaml:
+      apiVersion: 1
+      policies:
+        - orgId: 1
+          receiver: "My Email Alert"
+          group_by: ['alertname', 'cluster', 'service']
+          repeat_interval: 4h
+          # Opsiyonel: Watchdog alarmını mail olarak almamak için mute kuralı eklenebilir.
