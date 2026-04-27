@@ -4,23 +4,23 @@ metadata:
   name: argocd-repo-server
   namespace: argocd
   annotations:
-    # skip-reconcile: ArgoCD'nin kendi kendini yönetirken sonsuz döngüye girmesini engeller..
-    # Dezavantajı: Eğer ileride ArgoCD'nin bu bileşeninde manuel bir değişiklik yaparsan, ArgoCD bunu "fark etmeyebilir". 
-    # Ama bizim için şu an stabilite, bu küçük riskten daha önemli.
     argocd.argoproj.io/skip-reconcile: "true"
 spec:
   template:
     spec:
-      # Güvenlik ve çakışma engelleme: Tüm pod seviyesinde UID ayarı
       securityContext:
         runAsUser: 999
         runAsGroup: 999
         fsGroup: 999
       initContainers:
         - name: copyutil
-          # Hata veren initContainer'ın da aynı kullanıcıyla çalışmasını sağlıyoruz
           securityContext:
             runAsUser: 999
+          args:
+            - /bin/cp --update=none /usr/local/bin/argocd /var/run/argocd/argocd && /bin/ln -sf /var/run/argocd/argocd /var/run/argocd/argocd-cmp-server
+          command:
+            - sh
+            - -c
       containers:
         - name: argocd-repo-server
           resources:
