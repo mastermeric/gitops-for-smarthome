@@ -7,6 +7,17 @@ spec:
   instances: 3
   imageName: ghcr.io/cloudnative-pg/postgresql:16.4
 
+# --- VSCODE BURAYA KIZSA DA BU BLOK NODE1 İÇİN ŞART ---
+  template:
+    spec:
+      tolerations:
+        - key: "node-role.kubernetes.io/control-plane"
+          operator: "Exists"
+          effect: "NoSchedule"
+      nodeSelector:
+        ha: "true" # Önceki komutla eklediğin label
+  # ----------------------------------------------------
+
   postgresql:
     parameters:
       # shared_preload_libraries satırını TAMAMEN SİLİYORUZ.
