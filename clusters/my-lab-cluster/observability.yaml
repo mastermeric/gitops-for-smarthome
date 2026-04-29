@@ -12,6 +12,20 @@ spec:
       helm:
         valueFiles:
           - $values/charts/my-grafana-values.yaml
+        # Helm values altına (tolerations ve nodeSelector icin..)
+        values: |
+          prometheus:
+            prometheusSpec:
+              nodeSelector:
+                workload: data-messaging
+
+          grafana:
+            tolerations:
+              - key: "node-role.kubernetes.io/control-plane"
+                operator: "Exists"
+                effect: "NoSchedule"
+            nodeSelector:
+              workload: platform
     - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
       targetRevision: HEAD
       ref: values
@@ -40,6 +54,9 @@ spec:
       helm:
         valueFiles:
           - $values/charts/loki-values.yaml
+        values: |
+          nodeSelector:
+            workload: data-messaging
     - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
       targetRevision: HEAD
       ref: values
@@ -68,6 +85,9 @@ spec:
       helm:
         valueFiles:
           - $values/charts/tempo-values.yaml
+        values: |
+          nodeSelector:
+            workload: data-messaging
     - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
       targetRevision: HEAD
       ref: values

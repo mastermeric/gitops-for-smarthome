@@ -6,15 +6,31 @@ metadata:
   annotations:
     argocd.argoproj.io/skip-reconcile: "true"
 spec:
+  # VSCode hatasını gideren kısım:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: argocd-repo-server
   template:
     spec:
+      # Helm values altına (tolerations ve nodeSelector icin..)
+      tolerations:
+        - key: "node-role.kubernetes.io/control-plane"
+          operator: "Exists"
+          effect: "NoSchedule"
+      nodeSelector:
+        workload: platform
       securityContext:
         runAsUser: 999
         runAsGroup: 999
         fsGroup: 999
+        runAsNonRoot: true
       initContainers:
         - name: copyutil
           securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
             runAsUser: 999
           args:
             - /bin/cp --update=none /usr/local/bin/argocd /var/run/argocd/argocd && /bin/ln -sf /var/run/argocd/argocd /var/run/argocd/argocd-cmp-server
@@ -23,6 +39,11 @@ spec:
             - -c
       containers:
         - name: argocd-repo-server
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           resources:
             limits:
               cpu: "500m"

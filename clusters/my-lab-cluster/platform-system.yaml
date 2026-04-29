@@ -13,6 +13,14 @@ spec:
       parameters:
         - name: installCRDs
           value: "true"
+      # Helm values altına (tolerations ve nodeSelector icin..)
+      values: |      
+        tolerations:
+          - key: "node-role.kubernetes.io/control-plane"
+            operator: "Exists"
+            effect: "NoSchedule"
+        nodeSelector:
+          workload: platform
   destination:
     server: https://kubernetes.default.svc
     namespace: platform-system
@@ -34,6 +42,15 @@ spec:
     repoURL: https://kubernetes-sigs.github.io/metrics-server/
     chart: metrics-server
     targetRevision: 3.12.x
+    # helm ilavesi toleration icin eklendi..
+    helm:
+      values: |
+        tolerations:
+          - key: "node-role.kubernetes.io/control-plane"
+            operator: "Exists"
+            effect: "NoSchedule"
+        nodeSelector:
+          workload: platform
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system

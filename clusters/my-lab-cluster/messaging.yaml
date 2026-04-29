@@ -9,6 +9,13 @@ spec:
     path: charts/rabbitmq # Artık Bitnami Helm değil, kendi YAML'ımıza bakıyoruz
     repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
     targetRevision: HEAD
+    helm:
+      values: |
+        global:
+          tolerations:
+            - key: "node-role.kubernetes.io/control-plane"
+              operator: "Exists"
+              effect: "NoSchedule"
   destination:
     namespace: messaging
     server: https://kubernetes.default.svc
