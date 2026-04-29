@@ -36,6 +36,7 @@ spec:
   affinity:
     enablePodAntiAffinity: true
     topologyKey: "kubernetes.io/hostname"
+    podAntiAffinityType: requiredDuringSchedulingIgnoredDuringExecution # Bu satır "mutlaka farklı node" der.
   
   storage:
     size: 10Gi
