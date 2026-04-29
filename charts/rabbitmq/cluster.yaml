@@ -4,6 +4,24 @@ metadata:
   name: rabbitmq-ha
   namespace: messaging
 spec:
+
+  replicas: 3
+
+# --- KRİTİK DÜZELTME: Pod seviyesinde kilit açma ---
+  override:
+    statefulSet:
+      spec:
+        template:
+          spec:
+            tolerations:
+              - key: "node-role.kubernetes.io/control-plane"
+                operator: "Exists"
+                effect: "NoSchedule"
+            nodeSelector:
+              ha: "true" # Önceki komutla verdiğin label
+  # --------------------------------------------------
+
+
   affinity:
       podAntiAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
@@ -14,7 +32,8 @@ spec:
                   values:
                     - rabbitmq-ha
             topologyKey: "kubernetes.io/hostname"
-  replicas: 3 # 3 node üzerinde tam HA
+
+  
   
   # Senin 64GB RAM'li sistemin için kaynak limitleri
   resources:
