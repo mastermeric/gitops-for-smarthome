@@ -18,6 +18,11 @@ spec:
             prometheusSpec:
               nodeSelector:
                 workload: data-messaging
+              resources:
+                requests:
+                  memory: "1Gi"
+                limits:
+                  memory: "3Gi"   # Stres testinde yetmezse 4Gi yaparsın
 
           grafana:
             tolerations:
@@ -26,6 +31,11 @@ spec:
                 effect: "NoSchedule"
             nodeSelector:
               workload: platform
+            resources:
+              requests:
+                memory: "256Mi"
+              limits:
+                memory: "512Mi"
     - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
       targetRevision: HEAD
       ref: values
@@ -57,6 +67,12 @@ spec:
         values: |
           nodeSelector:
             workload: data-messaging
+          loki:
+            resources:
+              requests:
+                memory: "1Gi"
+              limits:
+                memory: "3Gi"
     - repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
       targetRevision: HEAD
       ref: values

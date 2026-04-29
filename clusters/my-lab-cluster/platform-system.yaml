@@ -21,6 +21,13 @@ spec:
             effect: "NoSchedule"
         nodeSelector:
           workload: platform
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            cpu: "200m"
+            memory: "256Mi"
   destination:
     server: https://kubernetes.default.svc
     namespace: platform-system
@@ -51,6 +58,13 @@ spec:
             effect: "NoSchedule"
         nodeSelector:
           workload: platform
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            cpu: "100m"
+            memory: "256Mi"
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system

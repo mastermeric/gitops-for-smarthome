@@ -18,6 +18,12 @@ spec:
             - key: "node-role.kubernetes.io/control-plane"
               operator: "Exists"
               effect: "NoSchedule"
+        postgresql:
+          resources:
+            requests:
+              memory: "1Gi"
+            limits:
+              memory: "3Gi"
   destination:
     server: https://kubernetes.default.svc
     namespace: data
