@@ -47,4 +47,5 @@ spec:
 
   rabbitmq:
     additionalConfig: |
-      vm_memory_high_watermark.relative = 0.4
+      vm_memory_high_watermark.relative = 0.6
+      # vm_memory_high_watermark "0.4" yetmez.. Çünkü pod limit 3Gi ise RabbitMQ yaklaşık: 3Gi × 0.4 = 1.2Gi ile alarm verir
