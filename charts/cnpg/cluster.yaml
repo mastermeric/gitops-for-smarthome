@@ -18,9 +18,11 @@ spec:
 
   postgresql:
     parameters:
-      pg_partman_bgw.interval: "3600"
-      pg_partman_bgw.role: "postgres"
-      pg_partman_bgw.dbname: "smarthome_db"
+      # pg_partman  ile otomasyon sonra..  (suan PostgreSQL native partition yeter..)
+      # shared_preload_libraries: "pg_stat_statements,pg_partman_bgw"
+      # pg_partman_bgw.interval: "3600"
+      # pg_partman_bgw.role: "postgres"
+      # pg_partman_bgw.dbname: "smarthome_db"
       max_connections: "200" # Toplam pool ihtiyacından fazla olması şart (bizim hedem 3x50 = 150 civarı , HA başına 50 connection yeter )
 
   affinity:
