@@ -7,7 +7,6 @@ spec:
   instances: 3
   imageName: ghcr.io/cloudnative-pg/postgresql:16.4
 
-# --- VSCODE BURAYA KIZSA DA BU BLOK NODE1 İÇİN ŞART ---
   template:
     spec:
       tolerations:
@@ -15,28 +14,20 @@ spec:
           operator: "Exists"
           effect: "NoSchedule"
       nodeSelector:
-        ha: "true" # Önceki komutla eklediğin label
-  # ----------------------------------------------------
+        ha: "true"
 
   postgresql:
     parameters:
-      # shared_preload_libraries satırını TAMAMEN SİLİYORUZ.
-      # CNPG, pg_stat_statements'ı zaten kendisi ekler.
-      # pg_partman_bgw için gereken parametreleri buraya yazıyoruz:
       pg_partman_bgw.interval: "3600"
       pg_partman_bgw.role: "postgres"
       pg_partman_bgw.dbname: "smarthome_db"
 
-  # EK KÜTÜPHANELERİ BURAYA (spec ALTINA) EKLİYORUZ
-  # Not: Eğer bu da "field not declared" derse, operatörün çok eskidir.
-  # O durumda bu bloğu tamamen silip sadece partman parametreleriyle devam etmelisin.
-  # sharedPreloadLibraries:
-  #   - pg_partman_bgw
-
   affinity:
     enablePodAntiAffinity: true
     topologyKey: "kubernetes.io/hostname"
-    podAntiAffinityType: requiredDuringSchedulingIgnoredDuringExecution # Bu satır "mutlaka farklı node" der.
+    # DÜZELTME: ArgoCD'nin hata verdiği yer burası. 
+    # Sadece "required" yazıyoruz.
+    podAntiAffinityType: required 
   
   storage:
     size: 10Gi
@@ -47,7 +38,7 @@ spec:
       memory: "1Gi"
       cpu: "500m"
     limits:
-      memory: "2Gi"
+      memory: "3Gi" # Stres testi için 2Gi'den 3Gi'ye çıkardık
       cpu: "1"
       
   monitoring:
