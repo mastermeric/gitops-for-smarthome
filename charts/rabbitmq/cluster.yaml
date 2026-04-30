@@ -11,6 +11,10 @@ spec:
       spec:
         template:
           spec:
+            containers:
+              - name: rabbitmq
+                # Operatörün kullandığı imajla aynı olmalı
+                image: rabbitmq:4.1.3-management 
             tolerations:
               - key: "node-role.kubernetes.io/control-plane"
                 operator: "Exists"
@@ -35,7 +39,7 @@ spec:
       memory: "1Gi"
     limits:
       cpu: "1"
-      memory: "3Gi" # Stres testi için 2Gi'den 3Gi'ye çıkardık
+      memory: "3Gi"
 
   persistence:
     storageClassName: longhorn
