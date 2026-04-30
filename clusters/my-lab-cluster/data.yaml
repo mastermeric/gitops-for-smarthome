@@ -16,7 +16,8 @@ spec:
         global:
           tolerations:
             - key: "node-role.kubernetes.io/control-plane"
-              operator: "Exists"
+              operator: "Equal"
+              value: "true"  # K3s node çıktısında değer 'true' görünüyor
               effect: "NoSchedule"
         postgresql:
           resources:
