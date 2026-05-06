@@ -10,13 +10,6 @@ grafana:
   service:
     port: 80
 
-  ingress:
-    enabled: true
-    ingressClassName: traefik
-    hosts:
-      - grafana.local
-    path: /
-    pathType: Prefix
 
 prometheus:
   prometheusSpec:
