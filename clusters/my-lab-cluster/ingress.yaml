@@ -6,8 +6,8 @@ metadata:
 spec:
   project: default
 
-  source:
-    repoURL: https://github.com/<YOUR_REPO>.git
+  source:    
+    repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
     targetRevision: HEAD
     path: charts/ingress
 
