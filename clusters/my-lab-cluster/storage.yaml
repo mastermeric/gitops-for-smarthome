@@ -21,7 +21,7 @@ spec:
     namespace: longhorn-system
   syncPolicy:
     automated:
-      prune: true
-      selfHeal: true
+      prune: false      # PROD da risk almamak için prune ve selfHeal FALSE idealdir.
+      selfHeal: false   
     syncOptions:
       - CreateNamespace=true
