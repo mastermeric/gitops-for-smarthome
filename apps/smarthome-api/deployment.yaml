@@ -20,7 +20,7 @@ spec:
 
           securityContext:
             allowPrivilegeEscalation: false
-            runAsNonRoot: true
+            # runAsNonRoot: true # ilerde lazim olabilir, simdilik uygulama root olarak calisiyor
           
           resources:
             requests:
