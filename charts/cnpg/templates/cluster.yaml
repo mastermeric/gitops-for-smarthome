@@ -5,7 +5,7 @@ metadata:
   namespace: data
 spec:
   instances: 3
-  enableSuperuserAccess: true  # app user a yetki vermek icin..
+  enableSuperuserAccess: true # app user a yetki vermek icin..
   imageName: ghcr.io/cloudnative-pg/postgresql:16.4
 
   template:
@@ -29,14 +29,14 @@ spec:
   affinity:
     enablePodAntiAffinity: true
     topologyKey: "kubernetes.io/hostname"
-    # DÜZELTME: ArgoCD'nin hata verdiği yer burası. 
+    # DÜZELTME: ArgoCD'nin hata verdiği yer burası.
     # Sadece "required" yazıyoruz.
-    podAntiAffinityType: required 
-  
+    podAntiAffinityType: required
+
   storage:
     size: 10Gi
     storageClass: longhorn
-    
+
   resources:
     requests:
       memory: "1Gi"
@@ -44,6 +44,6 @@ spec:
     limits:
       memory: "3Gi" # Stres testi için 2Gi'den 3Gi'ye çıkardık
       cpu: "1"
-      
+
   monitoring:
-    enablePodMonitor: true
+    enablePodMonitor: true # Prometheus Operator ile entegrasyon için PodMonitor oluşturulacak
