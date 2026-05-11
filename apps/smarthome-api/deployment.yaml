@@ -16,6 +16,7 @@ spec:
       containers:
         - name: smarthome-api
           image: ghcr.io/mastermeric/smarthome-api@sha256:35551b32df5e77e9c58e91ed21170839edc486b2fc995d7148355964476c6d41
+          #image: ghcr.io/mastermeric/smarthome-api@sha256:35551b32df5e77e9c58e91ed21170839edc486b2fc995d7148355964476c6d41 # Digest kullanımı sonra
           imagePullPolicy: Always
 
           securityContext:
