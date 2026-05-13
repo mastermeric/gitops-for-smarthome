@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: smarthome-worker
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/mastermeric/gitops-for-smarthome.git
+    targetRevision: HEAD
+    path: apps/smarthome-worker
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: smarthome-api
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true
