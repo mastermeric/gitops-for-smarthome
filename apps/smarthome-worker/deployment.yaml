@@ -3,25 +3,24 @@ kind: Deployment
 metadata:
   name: smarthome-worker
   namespace: smarthome-api
-
 spec:
   replicas: 2
-
   selector:
     matchLabels:
       app: smarthome-worker
-
   template:
     metadata:
       labels:
         app: smarthome-worker
-
     spec:
       containers:
         - name: smarthome-worker
-
           image: ghcr.io/mastermeric/smarthome-worker:dev
           imagePullPolicy: Always
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            # runAsNonRoot: true # ilerde lazim olabilir, simdilik uygulama root olarak calisiyor
 
           env:
             - name: ASPNETCORE_ENVIRONMENT
