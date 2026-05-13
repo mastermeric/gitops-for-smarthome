@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smarthome-worker
+  namespace: smarthome-api
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: smarthome-worker
+
+  template:
+    metadata:
+      labels:
+        app: smarthome-worker
+
+    spec:
+      containers:
+        - name: smarthome-worker
+
+          image: ghcr.io/mastermeric/smarthome-worker:dev
+          imagePullPolicy: Always
+
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
