@@ -14,7 +14,7 @@ spec:
             containers:
               - name: rabbitmq
                 # Operatörün kullandığı imajla aynı olmalı
-                image: rabbitmq:4.1.3-management 
+                image: rabbitmq:4.1.3-management
             tolerations:
               - key: "node-role.kubernetes.io/control-plane"
                 operator: "Exists"
@@ -23,15 +23,15 @@ spec:
               ha: "true"
 
   affinity:
-      podAntiAffinity:
-        requiredDuringSchedulingIgnoredDuringExecution:
-          - labelSelector:
-              matchExpressions:
-                - key: app.kubernetes.io/name
-                  operator: In
-                  values:
-                    - rabbitmq-ha
-            topologyKey: "kubernetes.io/hostname"
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                  - rabbitmq-ha
+          topologyKey: "kubernetes.io/hostname"
 
   resources:
     requests:
@@ -48,4 +48,5 @@ spec:
   rabbitmq:
     additionalConfig: |
       vm_memory_high_watermark.relative = 0.6
+      prometheus.return_per_object_metrics = true
       # vm_memory_high_watermark "0.4" yetmez.. Çünkü pod limit 3Gi ise RabbitMQ yaklaşık: 3Gi × 0.4 = 1.2Gi ile alarm verir
