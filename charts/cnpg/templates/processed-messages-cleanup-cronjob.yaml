@@ -24,16 +24,13 @@ spec:
                 - name: PGHOST
                   value: "postgres-ha-rw"
                 - name: PGDATABASE
-                  value: "app"
+                  value: "postgres"
                 - name: PGUSER
-                  valueFrom:
-                    secretKeyRef:
-                      name: postgres-ha-app
-                      key: username
+                  value: "postgres" # secretten değil, direkt
                 - name: PGPASSWORD
                   valueFrom:
                     secretKeyRef:
-                      name: postgres-ha-app
+                      name: postgres-ha-superuser
                       key: password
               command:
                 - psql
