@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: processed-messages-cleanup
+  namespace: data
+spec:
+  schedule: "0 */6 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext:
+            #runAsNonRoot: true
+            #runAsUser: 999
+          containers:
+            - name: cleanup
+              image: postgres:16
+              securityContext:
+                allowPrivilegeEscalation: false
+              env:
+                - name: PGHOST
+                  value: "postgres-ha-rw"
+                - name: PGDATABASE
+                  value: "app"
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres-ha-app
+                      key: username
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres-ha-app
+                      key: password
+              command:
+                - psql
+                - -c
+                - |
+                  DELETE FROM processed_messages
+                  WHERE processed_at_utc < NOW() - INTERVAL '7 days'
+                  AND ctid IN (
+                    SELECT ctid FROM processed_messages
+                    WHERE processed_at_utc < NOW() - INTERVAL '7 days'
+                    LIMIT 10000
+                  );
