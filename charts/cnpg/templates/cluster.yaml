@@ -34,6 +34,10 @@ spec:
     podAntiAffinityType: required
 
   storage:
+    size: 50Gi
+    storageClass: longhorn
+
+  walStorage:
     size: 10Gi
     storageClass: longhorn
 
