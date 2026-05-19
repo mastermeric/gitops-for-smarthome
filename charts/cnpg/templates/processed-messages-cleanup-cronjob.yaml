@@ -12,9 +12,6 @@ spec:
       template:
         spec:
           restartPolicy: OnFailure
-          securityContext:
-            #runAsNonRoot: true
-            #runAsUser: 999
           containers:
             - name: cleanup
               image: postgres:16
@@ -24,9 +21,9 @@ spec:
                 - name: PGHOST
                   value: "postgres-ha-rw"
                 - name: PGDATABASE
-                  value: "postgres"
+                  value: "postgres" # <-- Önceki adımdaki DB kontrolünü unutma dostum
                 - name: PGUSER
-                  value: "postgres" # secretten değil, direkt
+                  value: "postgres"
                 - name: PGPASSWORD
                   valueFrom:
                     secretKeyRef:
@@ -36,10 +33,14 @@ spec:
                 - psql
                 - -c
                 - |
-                  DELETE FROM processed_messages
+                  -- 1. ADIM: Eski verileri 10k paket halinde sil (Tablo kilitlenmez)
+                  DELETE FROM public.processed_messages
                   WHERE processed_at_utc < NOW() - INTERVAL '7 days'
                   AND ctid IN (
-                    SELECT ctid FROM processed_messages
+                    SELECT ctid FROM public.processed_messages
                     WHERE processed_at_utc < NOW() - INTERVAL '7 days'
                     LIMIT 10000
                   );
+
+                  -- 2. ADIM: Silinen alanları optimize et (Canlı sistemi kilitlemez, güvenlidir)
+                  VACUUM public.processed_messages;
