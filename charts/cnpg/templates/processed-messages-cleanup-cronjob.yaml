@@ -42,6 +42,3 @@ spec:
                     WHERE processed_at_utc < NOW() - INTERVAL '7 days'
                     LIMIT 10000
                   );
-
-                  -- 2. ADIM: Silinen alanları optimize et (Canlı sistemi kilitlemez, güvenlidir)
-                  VACUUM public.processed_messages;
