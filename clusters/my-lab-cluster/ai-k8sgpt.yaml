@@ -1,0 +1,112 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ollama
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://helm.otwld.com/
+    chart: ollama
+    targetRevision: 1.54.0
+    helm:
+      values: |
+        ollama:
+          gpu:
+            enabled: false
+          models:
+            pull:
+              - llama3.2:3b
+
+        nodeSelector:
+          ollama: "true"
+
+        resources:
+          requests:
+            memory: "3Gi"
+            cpu: "1"
+          limits:
+            memory: "6Gi"
+            cpu: "4"
+
+        persistentVolume:
+          enabled: true
+          size: 10Gi
+          storageClass: longhorn
+
+        service:
+          type: ClusterIP
+          port: 11434
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ollama
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: k8sgpt-operator
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://charts.k8sgpt.ai/
+    chart: k8sgpt-operator
+    targetRevision: 0.2.27
+    helm:
+      values: |
+        serviceMonitor:
+          enabled: true
+
+        tolerations:
+          - key: "node-role.kubernetes.io/control-plane"
+            operator: "Exists"
+            effect: "NoSchedule"
+        nodeSelector:
+          workload: platform
+
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: k8sgpt-operator-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+# K8sGPT Custom Resource
+# Operator hazır olduktan sonra bu CR analizi başlatır
+apiVersion: core.k8sgpt.ai/v1alpha1
+kind: K8sGPT
+metadata:
+  name: k8sgpt
+  namespace: k8sgpt-operator-system
+spec:
+  ai:
+    enabled: true
+    backend: localai
+    baseUrl: http://ollama.ollama.svc.cluster.local:11434/v1
+    model: llama3.2:3b
+  noCache: false
+  filters:
+    - Pod
+    - Deployment
+    - Service
+    - Node
+    - ReplicaSet
+    - PersistentVolumeClaim
