@@ -3,6 +3,8 @@ kind: Application
 metadata:
   name: ollama
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"   # ← önce ollama kurulmalı, sonra k8sgpt-operator
 spec:
   project: default
   source:
@@ -53,6 +55,8 @@ kind: Application
 metadata:
   name: k8sgpt-operator
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"   # ← sonra k8sgpt-operator kurulmalı, çünkü bu operator ollama'ya bağlanacak
 spec:
   project: default
   source:
@@ -96,6 +100,8 @@ kind: K8sGPT
 metadata:
   name: k8sgpt
   namespace: k8sgpt-operator-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"   # ← en son bu CR uygulanmalı, çünkü bu CR k8sgpt-operator tarafından yönetilecek
 spec:
   ai:
     enabled: true
