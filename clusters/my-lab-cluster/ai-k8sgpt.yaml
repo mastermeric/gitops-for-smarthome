@@ -32,9 +32,17 @@ spec:
             cpu: "4"
 
         persistentVolume:
-          enabled: true
-          size: 10Gi
-          storageClass: longhorn
+          enabled: false  # ← Longhorn PVC kapat  : çünkü hostPath kullanacağız..
+
+        extraVolumes:
+          - name: ollama-data
+            hostPath:
+              path: /var/lib/ollama
+              type: DirectoryOrCreate
+
+        extraVolumeMounts:
+          - name: ollama-data
+            mountPath: /root/.ollama
 
         service:
           type: ClusterIP
