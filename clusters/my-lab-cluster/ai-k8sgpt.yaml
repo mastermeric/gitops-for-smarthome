@@ -4,7 +4,7 @@ metadata:
   name: ollama
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "0"   # ← önce ollama kurulmalı, sonra k8sgpt-operator
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   project: default
   source:
@@ -32,7 +32,7 @@ spec:
             cpu: "4"
 
         persistentVolume:
-          enabled: false  # ← Longhorn PVC kapat  : çünkü hostPath kullanacağız..
+          enabled: false
 
         extraVolumes:
           - name: ollama-data
@@ -64,7 +64,7 @@ metadata:
   name: k8sgpt-operator
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "1"   # ← sonra k8sgpt-operator kurulmalı, çünkü bu operator ollama'ya bağlanacak
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   project: default
   source:
@@ -101,15 +101,13 @@ spec:
     syncOptions:
       - CreateNamespace=true
 ---
-# K8sGPT Custom Resource
-# Operator hazır olduktan sonra bu CR analizi başlatır
 apiVersion: core.k8sgpt.ai/v1alpha1
 kind: K8sGPT
 metadata:
   name: k8sgpt
   namespace: k8sgpt-operator-system
   annotations:
-    argocd.argoproj.io/sync-wave: "2"   # ← en son bu CR uygulanmalı, çünkü bu CR k8sgpt-operator tarafından yönetilecek
+    argocd.argoproj.io/sync-wave: "2"
 spec:
   ai:
     enabled: true
@@ -117,6 +115,8 @@ spec:
     baseUrl: http://ollama.ollama.svc.cluster.local:11434/v1
     model: llama3.2:3b
   noCache: false
+  repository: ghcr.io/k8sgpt-ai/k8sgpt
+  version: v0.4.33
   filters:
     - Pod
     - Deployment
