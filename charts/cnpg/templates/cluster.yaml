@@ -8,15 +8,6 @@ spec:
   enableSuperuserAccess: true # app user a yetki vermek icin..
   imageName: ghcr.io/cloudnative-pg/postgresql:16.4
 
-  template:
-    spec:
-      tolerations:
-        - key: "node-role.kubernetes.io/control-plane"
-          operator: "Exists"
-          effect: "NoSchedule"
-      nodeSelector:
-        ha: "true"
-
   postgresql:
     parameters:
       # pg_partman  ile otomasyon sonra..  (suan PostgreSQL native partition yeter..)
@@ -24,14 +15,18 @@ spec:
       # pg_partman_bgw.interval: "3600"
       # pg_partman_bgw.role: "postgres"
       # pg_partman_bgw.dbname: "smarthome_db"
-      max_connections: "200" # Toplam pool ihtiyacından fazla olması şart (bizim hedem 3x50 = 150 civarı , HA başına 50 connection yeter )
+      max_connections: "200"
 
   affinity:
     enablePodAntiAffinity: true
     topologyKey: "kubernetes.io/hostname"
-    # DÜZELTME: ArgoCD'nin hata verdiği yer burası.
-    # Sadece "required" yazıyoruz.
     podAntiAffinityType: required
+    nodeSelector:
+      ha: "true"
+    tolerations:
+      - key: "node-role.kubernetes.io/control-plane"
+        operator: "Exists"
+        effect: "NoSchedule"
 
   storage:
     size: 30Gi
@@ -46,8 +41,8 @@ spec:
       memory: "1Gi"
       cpu: "500m"
     limits:
-      memory: "3Gi" # Stres testi için 2Gi'den 3Gi'ye çıkardık
+      memory: "3Gi"
       cpu: "1"
 
   monitoring:
-    enablePodMonitor: true # Prometheus Operator ile entegrasyon için PodMonitor oluşturulacak
+    enablePodMonitor: true
