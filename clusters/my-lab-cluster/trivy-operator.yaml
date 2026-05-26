@@ -14,13 +14,23 @@ spec:
       parameters:
         - name: "trivy.severity"
           value: "CRITICAL,HIGH"
+
+        - name: "operator.vulnerabilityScannerEnabled"
+          value: "true"
+
         - name: "operator.configAuditScannerEnabled"
           value: "false"
+
         - name: "operator.rbacAssessmentScannerEnabled"
           value: "false"
+
         - name: "operator.infraAssessmentScannerEnabled"
           value: "false"
+
         - name: "operator.clusterComplianceEnabled"
+          value: "false"
+
+        - name: "operator.exposedSecretScannerEnabled"
           value: "false"
   destination:
     server: https://kubernetes.default.svc
