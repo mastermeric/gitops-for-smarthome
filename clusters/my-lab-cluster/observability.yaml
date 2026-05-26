@@ -111,7 +111,7 @@ spec:
     server: https://kubernetes.default.svc
     namespace: observability
   
-  ignoreDifferences:
+  ignoreDifferences: # sadece noise ler ignore edilmelidir : resource, imaj, volume vb icerik asla ignore edilmez
     - group: apps
       kind: StatefulSet
       name: tempo
