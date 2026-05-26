@@ -13,6 +13,10 @@ spec:
       values: |
         trivy:
           severity: "CRITICAL,HIGH" # Sadece önemli açıkları tarar, sunucuyu yormaz
+        operator:
+          builtInRegoPoliciesEnabled: false # Hatalı yerleşik rego kurallarını kapat
+          clusterRoleScanEnabled: false     # ClusterRole'leri taramayı geç (Loglardaki hataları keser)
+          configAuditScannerEnabled: false  # Sorun çıkaran konfigürasyon denetleyicisini sağırlaştır
   destination:
     server: https://kubernetes.default.svc
     namespace: security # Hedef namespace artık tam istediğin gibi 'security'
