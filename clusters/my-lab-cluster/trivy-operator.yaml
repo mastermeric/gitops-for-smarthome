@@ -14,13 +14,13 @@ spec:
       parameters:
         - name: "trivy.severity"
           value: "CRITICAL,HIGH"
-        - name: "configAuditScannerEnabled"
+        - name: "operator.configAuditScannerEnabled"
           value: "false"
-        - name: "rbacScannerEnabled"
+        - name: "operator.rbacAssessmentScannerEnabled"
           value: "false"
-        - name: "infraAssessmentScannerEnabled"
+        - name: "operator.infraAssessmentScannerEnabled"
           value: "false"
-        - name: "clusterComplianceEnabled"
+        - name: "operator.clusterComplianceEnabled"
           value: "false"
   destination:
     server: https://kubernetes.default.svc
