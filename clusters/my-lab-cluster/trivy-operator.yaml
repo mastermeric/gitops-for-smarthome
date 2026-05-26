@@ -6,13 +6,19 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/mastermeric/gitops-for-smarthome.git # Kendi GitOps repo URL'ini buraya yaz
-    targetRevision: HEAD
-    path: operators/trivy-operator # Az önce oluşturduğun klasörü hedef gösteriyoruz
+    chart: trivy-operator
+    repoURL: https://aquasecurity.github.io/helm-charts/
+    targetRevision: 0.22.0
+    helm:
+      values: |
+        trivy:
+          severity: "CRITICAL,HIGH" # Sadece önemli açıkları tarar, sunucuyu yormaz
   destination:
     server: https://kubernetes.default.svc
-    namespace: argocd
+    namespace: security # Hedef namespace artık tam istediğin gibi 'security'
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - CreateNamespace=true # 'security' namespace'i yoksa ArgoCD otomatik oluşturur
