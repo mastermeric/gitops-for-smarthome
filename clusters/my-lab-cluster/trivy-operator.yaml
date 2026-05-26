@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/senin-kullanici-adin/gitops-for-smarthome.git # Kendi GitOps repo URL'ini buraya yaz
+    repoURL: https://github.com/mastermeric/gitops-for-smarthome.git # Kendi GitOps repo URL'ini buraya yaz
     targetRevision: HEAD
     path: operators/trivy-operator # Az önce oluşturduğun klasörü hedef gösteriyoruz
   destination:
