@@ -10,20 +10,24 @@ spec:
     repoURL: https://aquasecurity.github.io/helm-charts/
     targetRevision: 0.22.0
     helm:
-      values: |
-        trivy:
-          severity: "CRITICAL,HIGH"
-        # 🚀 Tüm hatalı ek tarayıcıları ana katmanda tamamen kapatıyoruz:
-        configAuditScannerEnabled: false
-        rbacScannerEnabled: false
-        infraAssessmentScannerEnabled: false
-        clusterComplianceEnabled: false
+      # 🚀 Parametreleri metin bloku yerine ArgoCD'nin doğrudan enjekte edeceği formatta veriyoruz:
+      parameters:
+        - name: "trivy.severity"
+          value: "CRITICAL,HIGH"
+        - name: "configAuditScannerEnabled"
+          value: "false"
+        - name: "rbacScannerEnabled"
+          value: "false"
+        - name: "infraAssessmentScannerEnabled"
+          value: "false"
+        - name: "clusterComplianceEnabled"
+          value: "false"
   destination:
     server: https://kubernetes.default.svc
-    namespace: security # Hedef namespace artık tam istediğin gibi 'security'
+    namespace: security
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
-      - CreateNamespace=true # 'security' namespace'i yoksa ArgoCD otomatik oluşturur
+      - CreateNamespace=true
