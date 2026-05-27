@@ -1,9 +1,10 @@
-# Kyverno : sadece Motor ..
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: kyverno
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   project: default
   source:
@@ -15,6 +16,13 @@ spec:
         replicaCount: 3
         admissionController:
           replicas: 3
+        
+        # 🚀 Bitnami imaj hatasını çözen blok
+        cleanupJobs:
+          image:
+            registry: docker.io
+            repository: bitnami/kubectl
+            tag: 1.30.0
   destination:
     server: https://kubernetes.default.svc
     namespace: kyverno
@@ -24,3 +32,4 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      - ServerSideApply=true
