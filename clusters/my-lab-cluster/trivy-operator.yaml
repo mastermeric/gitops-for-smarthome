@@ -10,26 +10,23 @@ spec:
     repoURL: https://aquasecurity.github.io/helm-charts/
     targetRevision: 0.32.1
     helm:
-      # 🚀 Parametreleri metin bloku yerine ArgoCD'nin doğrudan enjekte edeceği formatta veriyoruz:
       parameters:
         - name: "trivy.severity"
           value: "CRITICAL,HIGH"
-
-        - name: "operator.vulnerabilityScannerEnabled"
-          value: "true"
-
+        # 🚀 Job kilitlenmesini kökten çözen stand-alone pod modları:
+        - name: "trivy.vulnerabilityScannerMode"
+          value: "InClusterVulnerabilityScanner"
+        - name: "operator.scanJobManagedBy"
+          value: "none"
+        # Diğer sağırlaştırma ayarların aynen kalsın:
         - name: "operator.configAuditScannerEnabled"
           value: "false"
-
         - name: "operator.rbacAssessmentScannerEnabled"
           value: "false"
-
         - name: "operator.infraAssessmentScannerEnabled"
           value: "false"
-
         - name: "operator.clusterComplianceEnabled"
           value: "false"
-
         - name: "operator.exposedSecretScannerEnabled"
           value: "false"
   destination:
