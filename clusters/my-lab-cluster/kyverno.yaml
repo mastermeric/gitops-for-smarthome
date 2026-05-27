@@ -17,8 +17,21 @@ spec:
         admissionController:
           replicas: 3
         
-        # 🚀 Bitnami imaj hatasını çözen blok
+        # 🚀 Hatalı tüm gömülü imaj tanımlarını tek tek hedef alıp güncelliyoruz:
         cleanupJobs:
+          image:
+            registry: docker.io
+            repository: bitnami/kubectl
+            tag: 1.30.0
+        
+        reportsController:
+          cleanup:
+            image:
+              registry: docker.io
+              repository: bitnami/kubectl
+              tag: 1.30.0
+        
+        webhooksCleanup:
           image:
             registry: docker.io
             repository: bitnami/kubectl
