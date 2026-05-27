@@ -1,26 +1,38 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: kyverno
+  name: kyverno-stack
   namespace: argocd
 spec:
   project: default
-  source:
-    chart: kyverno
-    repoURL: https://kyverno.github.io/kyverno/
-    targetRevision: 3.2.0 # 2026 yılı güncel kararlı sürüm
-    helm:
-      values: |
-        # HA ortamında kesintisiz çalışması için 3 adet replika ayağa kaldırıyoruz
-        replicaCount: 3
-        admissionController:
-          replicas: 3
+  # 🚀 ArgoCD Multiple Sources özelliği ile iki chart'ı tek dosyada birleştiriyoruz:
+  sources:
+    # 1. Kaynak: Ana Motor (3 Replika Yedekli)
+    - chart: kyverno
+      repoURL: https://kyverno.github.io/kyverno/
+      targetRevision: 3.2.0
+      helm:
+        values: |
+          replicaCount: 3
+          admissionController:
+            replicas: 3
+    # 2. Kaynak: Bizi Bozmayan Esnek Kurallar (Audit Modu ve latest tag serbest)
+    - chart: kyverno-policies
+      repoURL: https://kyverno.github.io/kyverno/
+      targetRevision: 3.2.0
+      helm:
+        values: |
+          validationFailureAction: Audit
+          podSecurityStandard: baseline
+          rules:
+            disallowLatestTag:
+              enabled: false # bu kural ile latest tag'lerin serbest kalmasını sağlıyoruz, böylece esnek kurallarımız bozulmaz
   destination:
     server: https://kubernetes.default.svc
-    namespace: kyverno # Kendine ait izole namespace
+    namespace: kyverno
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
-      - CreateNamespace=true
+      - CreateNamespace=true  
