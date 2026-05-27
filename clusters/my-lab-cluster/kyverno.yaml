@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kyverno
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: kyverno
+    repoURL: https://kyverno.github.io/kyverno/
+    targetRevision: 3.2.0 # 2026 yılı güncel kararlı sürüm
+    helm:
+      values: |
+        # HA ortamında kesintisiz çalışması için 3 adet replika ayağa kaldırıyoruz
+        replicaCount: 3
+        admissionController:
+          replicas: 3
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kyverno # Kendine ait izole namespace
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
