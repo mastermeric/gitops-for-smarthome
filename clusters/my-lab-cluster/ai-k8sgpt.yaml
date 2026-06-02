@@ -61,7 +61,7 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: k8sgpt-operator
+  name: k8sgpt-operator # continues scanning yapar ..
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "1"
@@ -112,7 +112,7 @@ spec:
   ai:
     enabled: true
     backend: localai
-    baseUrl: http://ollama.ollama.svc.cluster.local:11434/v1
+    baseUrl: http://ollama.ollama.svc.cluster.local:11434/v1 # Yani lokalde PF e gerek yok.. 
     model: llama3.2:3b
   repository: ghcr.io/k8sgpt-ai/k8sgpt
   version: v0.4.33
