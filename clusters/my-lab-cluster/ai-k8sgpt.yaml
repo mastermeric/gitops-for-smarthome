@@ -4,7 +4,7 @@ metadata:
   name: ollama
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "0"
+    argocd.argoproj.io/sync-wave: "0"  # sync-wave = Akıllı sıralama  ->  Önce Ollama ayağa kalkıyor (Wave 0).
 spec:
   project: default
   source:
@@ -115,7 +115,7 @@ spec:
     baseUrl: http://ollama.ollama.svc.cluster.local:11434/v1 # Yani lokalde PF e gerek yok.. 
     model: llama3.2:3b
   repository: ghcr.io/k8sgpt-ai/k8sgpt
-  version: v0.4.33
+  version: v0.4.24 # 💡 v0.4.33 olan hatalı sürüm v0.4.24 olarak değiştirildi
   filters:
     - Pod
     - Deployment
